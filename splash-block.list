@@ -1,0 +1,24 @@
+# LaneRocket splash-block | 开屏广告域名级拦截
+# 来源: 经真机代理日志验证的连接级拦截(穿山甲/优量汇等广告SDK + 腾讯音乐广告通道等)
+# 用法: RULE-SET,<本文件链接>,REJECT —— 纯域名拦截,零解密零脚本,不拖速度
+# 说明: 只能拦走独立广告域名/SDK的开屏; App自营推广位(塞在主接口里)需配合全合一模块的接口级拦截
+DOMAIN,ad.tencentmusic.com
+DOMAIN,iadmat.nosdn.127.net
+DOMAIN,iadmusicmat.music.126.net
+DOMAIN,pgdt.gtimg.cn
+DOMAIN,startup.umetrip.com
+DOMAIN-KEYWORD,pangolin-sdk-toutiao
+DOMAIN-KEYWORD,pglstatp-toutiao
+DOMAIN-KEYWORD,splashimgbssdl.yun.kugou.com
+DOMAIN-KEYWORD,tmead
+DOMAIN-SUFFIX,ad.sina.com.cn
+DOMAIN-SUFFIX,adservice.sigmob.cn
+DOMAIN-SUFFIX,adview.cn
+DOMAIN-SUFFIX,gdt.qq.com
+DOMAIN-SUFFIX,gdtimg.com
+DOMAIN-SUFFIX,miaozhen.com
+DOMAIN-SUFFIX,pangolin.snssdk.com
+DOMAIN-SUFFIX,sax.sina.com.cn
+DOMAIN-SUFFIX,splashqqlive.gtimg.com
+DOMAIN-SUFFIX,startup.oupeng.com
+DOMAIN-SUFFIX,tanx.com

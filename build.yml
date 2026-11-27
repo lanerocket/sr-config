@@ -1,0 +1,61 @@
+name: build-rules
+on:
+  schedule:
+    - cron: '0 0 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build lists
+        run: |
+          python3 - << 'PYEOF'
+          import urllib.request, datetime, pathlib
+          CN = ['https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/AliPay/AliPay.list', 'https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/UnionPay/UnionPay.list', 'https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/WeChat/WeChat.list', 'https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/ChinaMobile/ChinaMobile.list', 'https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Baidu/Baidu.list', 'https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Sina/Sina.list', 'https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Zhihu/Zhihu.list', 'https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/XiaoHongShu/XiaoHongShu.list', 'https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/DouYin/DouYin.list', 'https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/BiliBili/BiliBili.list', 'https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/NetEaseMusic/NetEaseMusic.list', 'https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/DouBan/DouBan.list', 'https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/SteamCN/SteamCN.list']
+          AD = ['https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Advertising/Advertising.list']
+          KEEP = ("DOMAIN,", "DOMAIN-SUFFIX,", "DOMAIN-KEYWORD,", "IP-CIDR,", "IP-CIDR6,")
+          def fetch(u):
+              req = urllib.request.Request(u, headers={"User-Agent": "LaneRocket-Build"})
+              return urllib.request.urlopen(req, timeout=60).read().decode("utf-8", "replace")
+          def collect(urls, extra=None):
+              out = set()
+              for u in urls:
+                  try: text = fetch(u)
+                  except Exception as e:
+                      print("fetch fail", u, e); continue
+                  for l in text.splitlines():
+                      s = l.strip()
+                      if s.startswith(KEEP): out.add(s)
+              if extra:
+                  for l in extra.splitlines():
+                      s = l.strip()
+                      if s.startswith(KEEP): out.add(s)
+              suffixes = {l.split(",",1)[1].split(",")[0] for l in out if l.startswith("DOMAIN-SUFFIX,")}
+              def covered(l):
+                  if l.startswith("DOMAIN-SUFFIX,") or l.startswith("DOMAIN,"):
+                      d = l.split(",",1)[1].split(",")[0]
+                      return any(d != s and d.endswith("." + s) for s in suffixes)
+                  return False
+              return sorted(l for l in out if not covered(l))
+          def write(name, title, lines):
+              p = pathlib.Path("lists"); p.mkdir(exist_ok=True)
+              date = datetime.datetime.utcnow().strftime("%Y-%m-%d")
+              head = "# LaneRocket " + title + " | entries: " + str(len(lines)) + " | updated: " + date + " (UTC)\n"
+              (p / name).write_text(head + "\n".join(lines) + "\n")
+              return len(lines)
+          seed = pathlib.Path("static/cn-extra.list").read_text() if pathlib.Path("static/cn-extra.list").exists() else ""
+          n1 = write("cn-direct.list", "cn-direct", collect(CN, seed))
+          n2 = write("adblock.list", "adblock", collect(AD))
+          pathlib.Path("lists/manifest.txt").write_text("cn-direct: " + str(n1) + "\nadblock: " + str(n2) + "\n")
+          print("cn-direct", n1, "| adblock", n2)
+          PYEOF
+      - name: Commit if changed
+        run: |
+          git config user.name "lanerocket-bot"
+          git config user.email "actions@github.com"
+          git add lists
+          git diff --cached --quiet || git commit -m "daily rebuild"
+          git push
