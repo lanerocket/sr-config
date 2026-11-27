@@ -1,0 +1,596 @@
+#!name=Rocket 全合一（直连Pro v1.1 + 开屏v1.5 + Discord翻译）
+#!desc=2026-11-25 合并：只合能留的。顺序已焊死：开屏连接级拦截 → Discord → 全国直连表。未合入：blockHTTPDNS（拒国内HTTPDNS，与直连打架）、Apns（推送绕代理）、证书模块（含CA私钥，绝不进任何合并文件）、Talkatone（没装的App）、lingoDuo（多邻国解锁脚本）。导入后删掉旧的同名模块，只留这一个。
+#!category=rocket
+
+[Rule]
+# --- 开屏连接级拦截（优先级最高） ---
+DOMAIN-KEYWORD,pangolin-sdk-toutiao,REJECT
+DOMAIN-KEYWORD,pglstatp-toutiao,REJECT
+DOMAIN-SUFFIX,pangolin.snssdk.com,REJECT
+DOMAIN-SUFFIX,gdt.qq.com,REJECT
+DOMAIN-SUFFIX,tanx.com,REJECT
+DOMAIN-SUFFIX,miaozhen.com,REJECT
+DOMAIN-SUFFIX,adservice.sigmob.cn,REJECT
+DOMAIN-SUFFIX,adview.cn,REJECT
+DOMAIN-KEYWORD,tmead,REJECT
+DOMAIN,ad.tencentmusic.com,REJECT
+DOMAIN,pgdt.gtimg.cn,REJECT
+DOMAIN-SUFFIX,gdtimg.com,REJECT
+DOMAIN-SUFFIX,splashqqlive.gtimg.com,REJECT
+DOMAIN-SUFFIX,startup.oupeng.com,REJECT
+DOMAIN-SUFFIX,ad.sina.com.cn,REJECT
+DOMAIN-SUFFIX,sax.sina.com.cn,REJECT
+DOMAIN,iadmat.nosdn.127.net,REJECT
+DOMAIN,iadmusicmat.music.126.net,REJECT
+DOMAIN,startup.umetrip.com,REJECT
+DOMAIN-KEYWORD,splashimgbssdl.yun.kugou.com,REJECT
+# --- Discord（拦QUIC保证翻译脚本走HTTPS） ---
+AND,((PROTOCOL,UDP),(DEST-PORT,443),(DOMAIN-SUFFIX,discord.com)),REJECT
+AND,((PROTOCOL,UDP),(DEST-PORT,443),(DOMAIN-SUFFIX,discordapp.com)),REJECT
+# --- 全国App直连表 ---
+DOMAIN-SUFFIX,qq.com,DIRECT
+DOMAIN-SUFFIX,weixin.qq.com,DIRECT
+DOMAIN-SUFFIX,wx.qq.com,DIRECT
+DOMAIN-SUFFIX,wechat.com,DIRECT
+DOMAIN-SUFFIX,servicewechat.com,DIRECT
+DOMAIN-SUFFIX,gtimg.com,DIRECT
+DOMAIN-SUFFIX,qpic.cn,DIRECT
+DOMAIN-SUFFIX,myqcloud.com,DIRECT
+DOMAIN-SUFFIX,tencent.com,DIRECT
+DOMAIN-SUFFIX,douyin.com,DIRECT
+DOMAIN-SUFFIX,iesdouyin.com,DIRECT
+DOMAIN-SUFFIX,douyinpic.com,DIRECT
+DOMAIN-SUFFIX,douyinvod.com,DIRECT
+DOMAIN-SUFFIX,douyinstatic.com,DIRECT
+DOMAIN-SUFFIX,amemv.com,DIRECT
+DOMAIN-SUFFIX,snssdk.com,DIRECT
+DOMAIN-SUFFIX,bytedance.com,DIRECT
+DOMAIN-SUFFIX,byteimg.com,DIRECT
+DOMAIN-SUFFIX,pstatp.com,DIRECT
+DOMAIN-SUFFIX,toutiao.com,DIRECT
+DOMAIN-SUFFIX,bilibili.com,DIRECT
+DOMAIN-SUFFIX,biliapi.com,DIRECT
+DOMAIN-SUFFIX,biliapi.net,DIRECT
+DOMAIN-SUFFIX,bilivideo.com,DIRECT
+DOMAIN-SUFFIX,bilivideo.cn,DIRECT
+DOMAIN-SUFFIX,acgvideo.com,DIRECT
+DOMAIN-SUFFIX,hdslb.com,DIRECT
+DOMAIN-SUFFIX,biliimg.com,DIRECT
+DOMAIN-SUFFIX,youku.com,DIRECT
+DOMAIN-SUFFIX,ykimg.com,DIRECT
+DOMAIN-SUFFIX,iqiyi.com,DIRECT
+DOMAIN-SUFFIX,iqiyipic.com,DIRECT
+DOMAIN-SUFFIX,qiyi.com,DIRECT
+DOMAIN-SUFFIX,163.com,DIRECT
+DOMAIN-SUFFIX,126.com,DIRECT
+DOMAIN-SUFFIX,126.net,DIRECT
+DOMAIN-SUFFIX,netease.com,DIRECT
+DOMAIN-SUFFIX,spotify.com,DIRECT
+DOMAIN-SUFFIX,spotifycdn.com,DIRECT
+DOMAIN-SUFFIX,scdn.co,DIRECT
+DOMAIN-SUFFIX,spotifycharts.com,DIRECT
+DOMAIN,audio-ak-spotify-com.akamaized.net,DIRECT
+DOMAIN-SUFFIX,taobao.com,DIRECT
+DOMAIN-SUFFIX,tmall.com,DIRECT
+DOMAIN-SUFFIX,alicdn.com,DIRECT
+DOMAIN-SUFFIX,1688.com,DIRECT
+DOMAIN-SUFFIX,mmstat.com,DIRECT
+DOMAIN-SUFFIX,goofish.com,DIRECT
+DOMAIN-SUFFIX,pinduoduo.com,DIRECT
+DOMAIN-SUFFIX,yangkeduo.com,DIRECT
+DOMAIN-SUFFIX,pddpic.com,DIRECT
+DOMAIN-SUFFIX,jd.com,DIRECT
+DOMAIN-SUFFIX,jdcloud.com,DIRECT
+DOMAIN-SUFFIX,360buyimg.com,DIRECT
+DOMAIN-SUFFIX,3.cn,DIRECT
+DOMAIN-SUFFIX,meituan.com,DIRECT
+DOMAIN-SUFFIX,dianping.com,DIRECT
+DOMAIN-SUFFIX,dpfile.com,DIRECT
+DOMAIN-SUFFIX,samsclub.com,DIRECT
+DOMAIN-SUFFIX,samsclub.cn,DIRECT
+DOMAIN-SUFFIX,xiaohongshu.com,DIRECT
+DOMAIN-SUFFIX,xiaohongshu.cn,DIRECT
+DOMAIN-SUFFIX,xhscdn.com,DIRECT
+DOMAIN-SUFFIX,pinkoi.com,DIRECT
+DOMAIN-SUFFIX,mi.com,DIRECT
+DOMAIN-SUFFIX,xiaomi.com,DIRECT
+DOMAIN-SUFFIX,miui.com,DIRECT
+DOMAIN-SUFFIX,alipay.com,DIRECT
+DOMAIN-SUFFIX,alipayobjects.com,DIRECT
+DOMAIN-SUFFIX,antgroup.com,DIRECT
+DOMAIN-SUFFIX,unionpay.com,DIRECT
+DOMAIN-SUFFIX,95516.com,DIRECT
+DOMAIN-SUFFIX,bestpay.com.cn,DIRECT
+DOMAIN-SUFFIX,cmbchina.com,DIRECT
+DOMAIN-SUFFIX,ccb.com,DIRECT
+DOMAIN-SUFFIX,ccb.com.cn,DIRECT
+DOMAIN-SUFFIX,citicbank.com,DIRECT
+DOMAIN-SUFFIX,jdpay.com,DIRECT
+DOMAIN-SUFFIX,amap.com,DIRECT
+DOMAIN-SUFFIX,autonavi.com,DIRECT
+DOMAIN-SUFFIX,12306.cn,DIRECT
+DOMAIN-SUFFIX,ctrip.com,DIRECT
+DOMAIN-SUFFIX,umetrip.com,DIRECT
+DOMAIN-SUFFIX,189.cn,DIRECT
+DOMAIN-SUFFIX,ninebot.com,DIRECT
+DOMAIN-SUFFIX,ninebot.cn,DIRECT
+DOMAIN-SUFFIX,cfmoto.com,DIRECT
+DOMAIN-SUFFIX,gov.cn,DIRECT
+DOMAIN-SUFFIX,baidu.com,DIRECT
+DOMAIN-SUFFIX,baidubce.com,DIRECT
+DOMAIN-SUFFIX,bcebos.com,DIRECT
+DOMAIN-SUFFIX,bdstatic.com,DIRECT
+DOMAIN-SUFFIX,dingtalk.com,DIRECT
+DOMAIN-SUFFIX,todesk.com,DIRECT
+DOMAIN-SUFFIX,i4.cn,DIRECT
+DOMAIN-SUFFIX,taptap.com,DIRECT
+DOMAIN-SUFFIX,deepseek.com,DIRECT
+DOMAIN-SUFFIX,siliconflow.cn,DIRECT
+DOMAIN-SUFFIX,weibo.com,DIRECT
+DOMAIN-SUFFIX,weibo.cn,DIRECT
+DOMAIN-SUFFIX,sina.com.cn,DIRECT
+DOMAIN-SUFFIX,zhihu.com,DIRECT
+DOMAIN-SUFFIX,zhimg.com,DIRECT
+DOMAIN-SUFFIX,douban.com,DIRECT
+DOMAIN-SUFFIX,kuaishou.com,DIRECT
+DOMAIN-SUFFIX,gifshow.com,DIRECT
+DOMAIN-SUFFIX,dewu.com,DIRECT
+DOMAIN-SUFFIX,poizon.com,DIRECT
+DOMAIN-SUFFIX,ele.me,DIRECT
+DOMAIN-SUFFIX,maoyan.com,DIRECT
+DOMAIN-SUFFIX,qunar.com,DIRECT
+DOMAIN-SUFFIX,didi.cn,DIRECT
+DOMAIN-SUFFIX,xiaojukeji.com,DIRECT
+DOMAIN-SUFFIX,hellobike.com,DIRECT
+DOMAIN-SUFFIX,airchina.com.cn,DIRECT
+DOMAIN-SUFFIX,csair.com,DIRECT
+DOMAIN-SUFFIX,ceair.com,DIRECT
+DOMAIN-SUFFIX,10086.cn,DIRECT
+DOMAIN-SUFFIX,10010.com,DIRECT
+DOMAIN-SUFFIX,chinamobile.com,DIRECT
+DOMAIN-SUFFIX,chinaunicom.com,DIRECT
+DOMAIN-SUFFIX,icbc.com.cn,DIRECT
+DOMAIN-SUFFIX,abchina.com,DIRECT
+DOMAIN-SUFFIX,abchina.com.cn,DIRECT
+DOMAIN-SUFFIX,boc.cn,DIRECT
+DOMAIN-SUFFIX,bankcomm.com,DIRECT
+DOMAIN-SUFFIX,psbc.com,DIRECT
+DOMAIN-SUFFIX,pingan.com,DIRECT
+DOMAIN-SUFFIX,spdb.com.cn,DIRECT
+DOMAIN-SUFFIX,cib.com.cn,DIRECT
+DOMAIN-SUFFIX,cgbchina.com.cn,DIRECT
+DOMAIN-SUFFIX,hxb.com.cn,DIRECT
+DOMAIN-SUFFIX,cmbc.com.cn,DIRECT
+DOMAIN-SUFFIX,bankofbeijing.com.cn,DIRECT
+DOMAIN-SUFFIX,bankofshanghai.com,DIRECT
+DOMAIN-SUFFIX,jsbchina.cn,DIRECT
+DOMAIN-SUFFIX,nbcb.com.cn,DIRECT
+DOMAIN-SUFFIX,njcb.com.cn,DIRECT
+DOMAIN-SUFFIX,hebbank.com,DIRECT
+DOMAIN-SUFFIX,tenpay.com,DIRECT
+DOMAIN-SUFFIX,aliyun.com,DIRECT
+DOMAIN-SUFFIX,aliyuncs.com,DIRECT
+DOMAIN-SUFFIX,youdao.com,DIRECT
+DOMAIN-SUFFIX,oray.com,DIRECT
+DOMAIN-SUFFIX,sankuai.com,DIRECT
+DOMAIN-SUFFIX,meituan.net,DIRECT
+DOMAIN-SUFFIX,push.apple.com,DIRECT
+DOMAIN-SUFFIX,mting.info,DIRECT
+DOMAIN-SUFFIX,wting.info,DIRECT
+DOMAIN-SUFFIX,lanrentingshu.com,DIRECT
+DOMAIN-SUFFIX,lrts.me,DIRECT
+DOMAIN,api.tencentmusic.com,DIRECT
+DOMAIN,accesstpush.tencentmusic.com,DIRECT
+DOMAIN,vb.stream.tencentmusic.com,DIRECT
+DOMAIN-SUFFIX,kugou.com,DIRECT
+DOMAIN-SUFFIX,kuwo.cn,DIRECT
+DOMAIN-SUFFIX,ximalaya.com,DIRECT
+DOMAIN-SUFFIX,qingting.fm,DIRECT
+DOMAIN-SUFFIX,mgtv.com,DIRECT
+DOMAIN-SUFFIX,hitv.com,DIRECT
+DOMAIN-SUFFIX,miguvideo.com,DIRECT
+DOMAIN-SUFFIX,sohu.com,DIRECT
+DOMAIN-SUFFIX,douyu.com,DIRECT
+DOMAIN-SUFFIX,huya.com,DIRECT
+DOMAIN-SUFFIX,yy.com,DIRECT
+DOMAIN-SUFFIX,wtzw.com,DIRECT
+DOMAIN-SUFFIX,thepaper.cn,DIRECT
+DOMAIN-SUFFIX,cls.cn,DIRECT
+DOMAIN-SUFFIX,autohome.com.cn,DIRECT
+DOMAIN-SUFFIX,sf-express.com,DIRECT
+DOMAIN-SUFFIX,cainiao.com,DIRECT
+DOMAIN-SUFFIX,ke.com,DIRECT
+DOMAIN-SUFFIX,lianjia.com,DIRECT
+DOMAIN-SUFFIX,anjuke.com,DIRECT
+DOMAIN-SUFFIX,58.com,DIRECT
+DOMAIN-SUFFIX,zhipin.com,DIRECT
+DOMAIN-SUFFIX,liepin.com,DIRECT
+DOMAIN-SUFFIX,51job.com,DIRECT
+DOMAIN-SUFFIX,zto.com,DIRECT
+DOMAIN-SUFFIX,yto.net.cn,DIRECT
+DOMAIN-SUFFIX,sto.cn,DIRECT
+DOMAIN-SUFFIX,jtexpress.cn,DIRECT
+DOMAIN-SUFFIX,eastmoney.com,DIRECT
+DOMAIN-SUFFIX,10jqka.com.cn,DIRECT
+DOMAIN-SUFFIX,xueqiu.com,DIRECT
+DOMAIN-SUFFIX,moji.com,DIRECT
+DOMAIN-SUFFIX,chaoxing.com,DIRECT
+DOMAIN-SUFFIX,wps.cn,DIRECT
+DOMAIN-SUFFIX,xunlei.com,DIRECT
+DOMAIN-SUFFIX,alipan.com,DIRECT
+DOMAIN-SUFFIX,vip.com,DIRECT
+DOMAIN-SUFFIX,suning.com,DIRECT
+DOMAIN-SUFFIX,dangdang.com,DIRECT
+DOMAIN-SUFFIX,kaola.com,DIRECT
+DOMAIN-SUFFIX,ddxq.mobi,DIRECT
+DOMAIN-SUFFIX,freshippo.com,DIRECT
+DOMAIN-SUFFIX,zhuanzhuan.com,DIRECT
+DOMAIN-SUFFIX,huawei.com,DIRECT
+DOMAIN-SUFFIX,vmall.com,DIRECT
+DOMAIN-SUFFIX,oppo.com,DIRECT
+DOMAIN-SUFFIX,vivo.com.cn,DIRECT
+DOMAIN-SUFFIX,honor.com,DIRECT
+DOMAIN-SUFFIX,ly.com,DIRECT
+DOMAIN-SUFFIX,tuniu.com,DIRECT
+DOMAIN-SUFFIX,mafengwo.cn,DIRECT
+DOMAIN-SUFFIX,caocaokeji.cn,DIRECT
+DOMAIN-SUFFIX,cebbank.com,DIRECT
+DOMAIN-SUFFIX,mihoyo.com,DIRECT
+DOMAIN-SUFFIX,yuanshen.com,DIRECT
+DOMAIN-SUFFIX,hypergryph.com,DIRECT
+DOMAIN-SUFFIX,moonshot.cn,DIRECT
+DOMAIN-SUFFIX,xfyun.cn,DIRECT
+DOMAIN-SUFFIX,iflytek.com,DIRECT
+DOMAIN-SUFFIX,coolapk.com,DIRECT
+DOMAIN-SUFFIX,xiaoyuzhoufm.com,DIRECT
+DOMAIN-SUFFIX,smzdm.com,DIRECT
+DOMAIN-SUFFIX,tencentcos.cn,DIRECT
+DOMAIN-SUFFIX,qiniucdn.com,DIRECT
+DOMAIN-SUFFIX,upaiyun.com,DIRECT
+DOMAIN-SUFFIX,volces.com,DIRECT
+DOMAIN-SUFFIX,bytescm.com,DIRECT
+DOMAIN-SUFFIX,bdimg.com,DIRECT
+IP-CIDR,203.107.1.0/24,DIRECT,no-resolve
+IP-CIDR,119.29.29.0/24,DIRECT,no-resolve
+IP-CIDR,223.5.5.0/24,DIRECT,no-resolve
+IP-CIDR,223.6.6.0/24,DIRECT,no-resolve
+IP-CIDR,114.114.114.0/24,DIRECT,no-resolve
+IP-CIDR,180.76.76.76/32,DIRECT,no-resolve
+DOMAIN-SUFFIX,ksapisrv.com,DIRECT
+DOMAIN-SUFFIX,yximgs.com,DIRECT
+DOMAIN-SUFFIX,elemecdn.com,DIRECT
+DOMAIN-SUFFIX,appvipshop.com,DIRECT
+DOMAIN-SUFFIX,kaolacdn.com,DIRECT
+DOMAIN-SUFFIX,gome.com.cn,DIRECT
+
+[URL Rewrite]
+# > 懒人听书（v1.1补，旧合集原文：任意host下的广告列表接口）
+^https?:\/\/.*\/yyting\/advertclient\/ClientAdvertList.action - reject
+# > AppSo
+^https?:\/\/sso\.ifanr\.com\/jiong\/IOS\/appso\/splash\/ - reject
+# > CSDN
+^https?:\/\/app-gw\.csdn\.net\/silkroad-api\/api\/v\d\/assemble\/list\/pub\/channel\/app_open_screen_ad - reject
+# > DLabel云标签
+^https:\/\/dudian-oss\.oss-cn-shenzhen\.aliyuncs\.com\/dlabel\/1\/startpage - reject
+^https:\/\/imagepc\.ctaiot\.com\/dlabel\/0\/startpage - reject
+# > Keep
+^https?:\/\/api\.gotokeep\.com\/kprime\/v\d\/popups\/primeGuide - reject
+^https?:\/\/kad\.gotokeep\.com\/op-engine-webapp\/v\d\/ad - reject
+# > QQ音乐
+^https?:\/\/((25[0-5]|2[0-4]\d|1\d{2}|[1-9]?\d)\.){3}(25[0-5]|2[0-4]\d|1\d{2}|[1-9]?\d)\/music\/common\/upload\/t_splash_info\/ - reject
+^https?:\/\/.+?\/music\/common\/upload\/t_splash_info\/ - reject
+^https?:\/\/y\.gtimg\.cn\/music\/common\/upload\/t_splash_info\/ - reject
+# > linxi
+^https?:\/\/api\.internetofcity\.cn\/api\/resource\/anon\/popups\/(getSplashList|getList) - reject
+# > 一起考教师
+^https?:\/\/api\.17kjs\.com\/meta\/ads_targets - reject
+# > 万词王
+^https?:\/\/wanciwangdata\.oss-cn-beijing\.aliyuncs\.com\/startup\/resource\/content.+ - reject
+# > 两步路
+https?:\/\/helper\.2bulu\.com\/(greenPea\/queryTasks|proSpecial\/allData|saveSplashFrequencyStatistics|getPopInfo|getAppEntranceConfig|promote\/list|getSplash|outing\/reqFoundNewList|outing\/reqIndex) - reject
+# > 中国电信
+^https?:\/\/cloud\.189\.cn\/include\/splash\/ - reject
+# > 优书
+^https?:\/\/gongdu\.youshu\.cc\/m\/open_screen\/list_by_udid - reject
+# > 冠寓
+^https?:\/\/guanyu\.longfor\.com\/app-server\/api\/v1\/main\/start - reject
+# > 刺猬猫阅读
+^https?:\/\/app\.hbooker\.com\/setting\/get_startpage_url_list - reject
+# > 前程无忧 51Job
+^https?:\/\/appapi\.51job(app)?\.com\/api\/market\/(?>adtrace|get_launch|get_prompt) - reject
+# > 医考帮
+^https?:\/\/api\.yikaobang\.com\.cn\/index\.php\/Client\/main\/startPage - reject
+# > 华住会
+^https?:\/\/appapi\.huazhu\.com:\d+\/client\/app\/getAppStartPage\/ - reject
+# > 厦门航空
+^https:\/\/mobileapi\.xiamenair\.com\/mobile-starter - reject
+# > 去哪儿
+^https?:\/\/client\.qunar\.com\/pitcher-proxy\?qrt=p_splashAd - reject
+# > 叮咚买菜
+^https?:\/\/maicai\.api\.ddxq\.mobi\/advert\/ - reject
+# > 同程旅行
+^https?:\/\/wx\.17u\.cn\/xcxhomeapi\/((aggregator\/index)|(home\/(screen|banner|converge)))$ - reject
+# > 国家医保服务平台
+^https?:\/\/fuwu\.nhsa\.gov\.cn\/ebus\/fuwu\/api\/base\/cms\/iep\/web\/cms\/hmpgcfg\/queryAppHmpgCfgByApp - reject
+# > 大众点评
+^https?:\/\/103\.37\.155\.60\/fetch - reject
+^https?:\/\/mapi\.dianping\.com\/mapi\/operating\/(?>indexopsmodules|loadsplashconfig) - reject
+# > 天天基金
+^https?:\/\/appactive\.1234567\.com\.cn\/AppoperationApi\/OperationService\/GetAppStartImg - reject
+# > 完美世界电竞
+^https?:\/\/api\.wmpvp\.com\/api\/v\d\/config\/promote - reject
+# > 小睡眠
+^https?:\/\/api\.psy-1\.com\/cosleep\/startup - reject
+# > 当当阅读
+^https?:\/\/e\.dangdang\.com\/.+?getDeviceStartPage - reject
+^https?:\/\/e\.dangdang\.com\/media\/api.+\?action=getDeviceStartPage - reject
+# > 懒投资
+^https?:\/\/ios\.lantouzi\.com\/api\/startpage - reject
+# > 指点天下
+^https?:\/\/zua\.zhidiantianxia\.cn\/api\/adverts - reject
+# > 搜狗输入法
+^https?://(ios|android)\.sogou\.com/[^/]+/sogou_input_[^/]+/[^/]+/index\.html - reject
+# > 携程
+^https?:\/\/ma-adx\.ctrip\.com\/_ma\.gif - reject
+# > 斗鱼直播
+^https?:\/\/daoyu\.sdo\.com\/api\/userCommon\/getAppStartAd - reject
+# > 新片场
+^https?:\/\/app\.xinpianchang\.com\/open_screen\? - reject
+# > 星火英语
+^https?:\/\/api\d\.sparke\.cn\/admodel\/list\?adspace=spgg&flag=\d$ - reject
+# > 杭州公交
+^https?:\/\/m\.ibuscloud\.com\/v\d\/app\/getStartPage - reject
+# > 横店电影小程序
+^https?:\/\/api\.hengdianfilm\.com\/\/cinema\/queryAvailableBannerInfo\/1 https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/hengdian.json 302
+# > 漫画人
+^https?:\/\/.*mangaapi\.manhuaren\.\w{2,4}\/v\d\/public\/(getStartUpMessage|getStartPageAds|getShelfActivity) - reject
+^https?:\/\/mangaapi\.manhuaren\.com\/v\d\/public\/getStartPageAds - reject
+# > 猫耳FM
+^https?:\/\/app\.missevan\.com\/site\/launch\? - reject
+# > 盖得排行
+^https?:\/\/zone\.guiderank-app\.com\/guiderank-web\/app\/ad\/listLaunchADByCity\.do - reject
+# > 腾讯新闻
+^https?:\/\/r\.inews\.qq\.com\/(adsBlacklist|getFullScreenPic|getQQNewsRemoteConfig) - reject
+^https?:\/\/r\.inews\.qq\.com\/(getBannerAds|getNewsRemoteConfig|getSplash|searchHotCatList|upLoadLoc) - reject
+# > 腾讯游戏
+^https?:\/\/qt\.qq\.com\/lua\/mengyou\/get_splash_screen_info - reject
+# > 航旅纵横
+^http?:\/\/(discardrp|startup)\.umetrip\.com\/gateway\/api\/umetrip\/native - reject
+# > 识货
+^https?:\/\/sh-gateway\.shihuo\.cn\/v\d\/services\/sh-adapi\/home\/(screen|ad) - reject
+# > 起点读书
+^https?://magev6.if.qidian.com/argus/api/v4/client/getsplashscreen? - reject
+^https?:\/\/mage\.if\.qidian\.com\/argus\/api\/v\d\/client\/getsplashscreen - reject
+# > 金十数据
+^https?:\/\/jad-api\.jin10\.com\/ad - reject
+# > 飞猫管家
+^https:\/\/app\.flymodem\.com\.cn\/Appapi\/Public\/welecome - reject
+# > 驾校一点通
+^https?:\/\/richmanrules\.ksedt\.com\/intellectWaterfall(Bidding)?\/find - reject
+# > 高德地图
+^https?:\/\/amap-aos-info-nogw\.amap\.com\/ws\/aos\/alimama\/splash_screen_rt - reject
+
+[Map Local]
+# > 懒人听书（v1.1补，旧合集原文：已知host直接回空图，避免reject后重试等待）
+^https?:\/\/118\.178\.214\.118\/yyting\/advertclient\/ClientAdvertList\.action data-type=tiny-gif status-code=200
+^https?:\/\/dapis\.mting\.info\/yyting\/advertclient\/ClientAdvertList\.action data-type=tiny-gif status-code=200
+^https?:\/\/display\.wting\.info\/.*.jpeg data-type=text data=" " status-code=200
+# > 360儿童卫士
+^https?:\/\/ad\.life\.360\.cn\/v2\/app\/advertisement\/config\?sdk_ver= data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+# > ONE
+^https?:\/\/v3\.wufazhuce\.com:8000\/api\/adpreloadlist data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+# > TT语音
+^https?:\/\/ga-album-cdnqn\.52tt\.com\/prod-yunying\/.+.jpg data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+# > TapTap
+^https?:\/\/api\.taptapdada\.com\/startup-logo\/v\d\/combo\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+# > e代驾
+^https?:\/\/pic\.edaijia\.cn\/adsplash\/ data-type=text data=" " status-code=200
+# > lofter
+^https?:\/\/ad\.lofter.com\/v1\.1\/yitou\/madr data-type=text data=" " status-code=200
+# > 下厨房
+^http?:\/\/.*\.pglstatp-toutiao\.com data-type=text data=" " status-code=200
+# > 中银跨境GO
+^https?:\/\/openapi\.boc\.cn\/unlogin\/app\/cbsp\/query_ad_list data-type=text data=" " status-code=200
+# > 乐刻
+^https?:\/\/lens\.leoao\.com\/lens\/conduct\/app\/rpc\/v2\/com\.lefit\.dubbo\.cms\.api\.front\.AppAdvertisingFrontService\/getAppAdvertisingNew data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+# > 乐堡潮玩馆小程序
+^https?:\/\/tbgapplet\.carlsberg\.asia\/tuborg\/banner\/(loading|index) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+# > 亚朵开屏
+^https?:\/\/api2\.yaduo\.com\/atourlife\/activity\/appLaunch data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+# > 住这儿
+^https?:\/\/z\.onewo\.com\/passer\/api\/ads\/v1\/8\/list data-type=text data=" " status-code=200
+# > 全球购骑士卡
+^https?:\/\/facade-api\.black-unique\.com\/app\/v1\/startScreen\?cityId=102923&channelId=0&width=1170&height=2532 data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+# > 凤凰秀
+^https?:\/\/api\.fengshows\.com\/api\/launchAD data-type=tiny-gif status-code=200
+# > 到梦空间
+^https?:\/\/appdmkj\.5idream\.net\/appPic\/homepage data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+# > 半月谈
+^https?:\/\/www\.banyuetanapp\.com\/byt-api\/ad\/getAdvertList\?adSpaceId=100000002 data-type=text data=" " status-code=200
+# > 华尔街见闻
+^https?:\/\/api-one-wscn\.awtmt\.com\/apiv1\/advertising\/ads\/[0-9]+\/materials data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+# > 去哪儿
+^https?:\/\/homefront\.qunar\.com\/front\/splash\/ad data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+# > 发现精彩
+^https?:\/\/static\.95508\.com\/mmg\/images\/ads\/.+\/(.+1125?.+2436|.+%.+%|.+_.+_) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+# > 同程旅行
+^https:\/\/tcmobileapi\.17usoft\.com\/appindexnew\/index\/openscreen data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+# > 向日葵
+^https?:\/\/client-api-v2\.oray\.com\/materials\/SLCC_IOS_STARTUP data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+# > 嗨学
+^https:\/\/www\.haixue\.com\/advert\/app\/adInfo\/v1\/queryAdByPositionCode data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+# > 大疆商城
+^https:\/\/se-api\.djiits\.com\/api\/components\/launch_ad\.json\?abbrv_url=1&country=cn&language=zh-CN data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+# > 天翼云盘
+^https?:\/\/api\.cloud\.189\.cn\/guns\/(img\/recommendedPosition|getOpenscreenBanners) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+# > 奇瑞汽车
+^https:\/\/mobile-consumer-sapp\.chery\.cn\/web\/position\/getShowList\?displayPlatform=1&tabType=0& data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+# > 妈妈网孕育
+^https?:\/\/qimg\.cdnmama\.com\/rd data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+# > 宁聚
+^https?:\/\/api\.nj\.nbtv\.cn\/v2\/advertise\/advertise-r1\/get-list\?data=u8obKDIrIWt2NR9wBuMwQ5O61eEsP data-type=text data=" " status-code=200
+# > 安吉星
+^https?:\/\/www\.onstar\.com\.cn\/mssos\/sos\/social\/v1\/community\/article\/page data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+# > 安徽掌上10000
+^https?:\/\/www\.ahzs10000\.com\/palmhall\/client\/base\/newVerson_getStartUp\.action data-type=text data=" " status-code=200
+# > 宝宝树孕育
+^https?:\/\/plough\.babytree\.com\/plough\.do data-type=text data=" " status-code=200
+# > 小宇宙
+^https?:\/\/api\.xiaoyuzhoufm\.com\/v\d\/flash data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+# > 小米打印
+^https?:\/\/api-miprint\.hannto\.com\/v1\/c\/res\/app\/ad\/\?app_version data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+# > 小蚕霸王餐
+^https:\/\/sdk\.1rtb\.net\/sdk\/req_ad\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+# > 币安
+^https?:\/\/www\.(binance|yingwangtech)\.(com|info|net)\/bapi\/composite\/v1\/public\/market\/holiday-atmosphere data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+# > 希尔顿
+^https?:\/\/wcprd\.hilton\.com\.cn\/app-middleware\/graphql\?type=splashAd data-type=text data=" " status-code=200
+# > 希沃白板5
+^https?:\/\/cstore-en-public-tx\.seewo\.com\/easinote5_public data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+# > 广汽传祺
+^https?:\/\/gsp\.gacmotor\.com\/gateway\/webapi\/baseinfo\/advertise\/getAdvertiseByPositionCode\?positionCode=1 data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+# > 微店
+^https?:\/\/thor\.weidian\.com\/ares\/home\.splash data-type=text data=" " status-code=200
+# > 掌上英雄联盟
+^https?:\/\/us\.l\.qq\.com\/exapp data-type=text data=" " status-code=200
+# > 掌上鹿城
+^https?:\/\/vapp\.tmuyun\.com\/api\/app_start_page\/list\/new data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+# > 推栏
+^https?:\/\/m\.pvp\.xoyo\.com\/conf\/server-mapping data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+# > 携程
+^https?:\/\/m\.ctrip\.com\/restapi\/soa2\/[0-9]{5}\/json\/getTimeZoneServerIpList\?__gw_os=IOS data-type=text data=" " status-code=200
+# > 故宫博物馆小程序
+^https?:\/\/gugongmini\.dpm\.org\.cn\/gugong_applet\/open-screen data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+# > 日产智联
+^https?:\/\/oneapph5\.dongfeng-nissan\.com\.cn\/mb-gw\/vmsp-discover\/rest\/business-service\/v1\/advert\/advertinfo data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+# > 日淘任意门
+^https?:\/\/app\.meruki\.cn\/\?n=Sig\.Front\.AppFront\.GetOpenAdDoorzo data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+# > 易捷加油
+^https?:\/\/a\.sinopecsales\.com\/app\/cms data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+# > 易校园
+^https?:\/\/compus\.xiaofubao\.com\/compus\/advertising\/getStartupAdvertising data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+# > 星财富
+^https?:\/\/operationapi\.fosunhanig\.com\/ad\/v\d\/(PopupAdList|ScreenAdList|BannerList) data-type=text data=" " status-code=200
+# > 星途 starway
+^https?:\/\/app\.chinahxzq\.com\.cn:9302\/starway-api\/ad data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+# > 智行APP
+^https?:\/\/m\.ctrip\.com\/restapi\/soa2\/13916\/scjson\/tripAds data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+# > 曜影医疗
+^https:\/\/userpms-api\.suh\.cn\/apt\/api\/bannar\/PageList\?sysSearchKey=sysPat&showSearchKey=advertising&pageIndex=1&pagesize=100&lanSearchValue=1&locationSearchKey=&status=1& data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+# > 机核网
+^https?:\/\/www\.gcores\.com\/gapi\/v1\/app-start-pages\?page data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+# > 比亚迪王朝
+^https:\/\/cache\.bydauto\.com\.cn\/dilink_user_upload\/20 data-type=text data=" " status-code=200
+# > 永安行
+^https:\/\/api5\.youonbike\.com\/ibike-rest-service\/user\/fun_IBF_GetAdvert data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+# > 波点音乐
+^https?:\/\/bd-api\.kuwo\.cn\/api\/service\/finds\/module\?moduleId data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+# > 游戏时光
+^https?:\/\/app02\.vgtime\.com:8080\/vgtime-app\/api\/v2\/init\/ad\.json$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+# > 游民星空
+^http:\/\/.+\.gamersky\.com\/.+\/adSystem\/ad\/.+ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+# > 潮玩宇宙
+^https?:\/\/ios-api\.lucklyworld\.com\/v6\/api\/config\/startup data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+# > 爱桐乡
+^https?:\/\/mapi\.txcmapp\.com\/api\/open\/atx2\/ad\.php data-type=text data=" " status-code=200
+# > 爱牵挂care
+^https?:\/\/manager\.aiqiangua\.com:8080\/AqgNews\/api\/start_ad\.do data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+# > 牛听听
+^https:\/\/gateway\.benewtech\.cn\/resources-app\/app\/startup\/prepage data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+# > 猫眼
+^https:\/\/p0\.pipi\.cn\/adAdmin\/\w+\.jpg\?imageMogr2\/quality\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+# > 猿辅导
+^https?:\/\/xyst\.yuanfudao\.com\/iphone\/splashesV\d data-type=text data=" " status-code=200
+# > 百度输入法
+^https?:\/\/mime\.baidu\.com\/v5\/start_screen_ads/list data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+# > 省省回头车
+^https:\/\/www\.ymm56\.com\/short-distance-match-app\/openAppAd data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+# > 看东方（百视TV）
+^https:\/\/bp-api\.bestv\.com\.cn\/cms\/api\/free\/open\/advertisingV2 data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+# > 知乎
+^https:\/\/api\.zhihu\.com\/commercial_api\/(?:answer\/\d+\/bottom-v2|article\/\d+\/bottom-v2|banners_v3\/app_topstory_banner|launch_v2|real_time_launch_v2) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+# > 票星球
+^https:\/\/appapi\.caiyicloud\.com\/cyy_gatewayapi\/home\/pub\/v3\/banners\/app_start_page data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+# > 福享太平
+^https:\/\/ecloud\.tppension\.cntaiping\.com\/fxtpplatform\/common\/anonymous\/common\/page\/queryStartPageNew\?language=zh-CN data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+# > 稿定设计
+^https:\/\/qiye\.gaoding\.com\/api\/v3\/oc\/v2\/delivery-pits\/ios-splash\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+# > 穷游
+^https?:\/\/open\.qyer\.com\/qyer\/startpage\/ data-type=text data=" " status-code=200
+# > 网易云音乐
+https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/e?api\/ad data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+# > 网易有道词典
+^https?:\/\/cdke\.youdao\.com\/course3\/recommend\/dict\/startup data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+# > 联想至像打印
+^https:\/\/abcapi\.lenovoimage\.com\/v1\/promote\/startup data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+# > 脉脉
+^https:\/\/(h3\.)?open\.taou\.com\/maimai\/adshow\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+# > 腾讯地图
+^https?:\/\/4gimg\.map\.qq\.com\/mwaSplash\/ data-type=text data=" " status-code=200
+# > 花小猪
+^https?:\/\/res\.hongyibo\.com\.cn\/os\/gs\/resapi\/activity\/mget\?_t data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+# > 苏e行
+^https?:\/\/api\.bwton\.com\/bas\/ad data-type=text data=" " status-code=200
+# > 西施眼
+^https:\/\/vapp\.tmuyun\.com\/api\/app_start_page\/list\/new data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+# > 超级课程表
+^https?:\/\/182\.92\.244\.70\/d\/json data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+# > 转转
+^https?:\/\/app\.zhuanzhuan\.com\/zz\/v2\/zzlogic\/getOpenScreen data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+# > 达达骑士版
+^https?:\/\/delivery-api\.imdada\.cn\/v2_0\/dada\/promote\/imax\?privacyParam data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+# > 迅游加速器
+^https?:\/\/portal-xunyou\.qingcdn\.com\/api\/v\d\/ios\/configs\/(?>splash_ad|ad_urls) data-type=text data=" " status-code=200
+# > 返利网
+^https?:\/\/l[0-9]{1}\.51fanli\.net\/app\/images\/splash\/2022\/0[4-9]{1}\/.*.jpg data-type=text data=" " status-code=200
+^https?:\/\/l[0-9]{1}\.51fanli\.net\/app\/images\/splash\/2022\/1[0-2]{1}\/.*.jpg data-type=text data=" " status-code=200
+^https?:\/\/l[0-9]{1}\.51fanli\.net\/app\/images\/splash\/202\d{1}\/\d{2}\/.*.jpg data-type=text data=" " status-code=200
+# > 途牛
+^https?:\/\/m\.tuniu\.com\/api\/operation\/splash\/ data-type=text data=" " status-code=200
+# > 钉钉
+^https?:\/\/(gw|img)\.alicdn\.com\/imgextra\/.+\/[\w!]+\d+-\d+-.+-\b([8-9]\d{2,}|[1-9]\d{3,})\b-\b([5-9]\d{2,}|[1-9]\d{3,})\b data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+# > 闪动校园
+^https:\/\/open\.e\.kuaishou\.cn\/rest\/e\/v3\/open data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+# > 飞客茶馆
+^https:\/\/api\.flydigi\.com\/android\/v2\/ad data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+# > 马达出行
+^https:\/\/mada-travel\.17u\.cn\/mdapi\/config\/ads data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+# > 高德地图
+^https?:\/\/m5\.amap\.com\/ws\/shield\/dsp\/app\/startup\/init\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+# > 鲁班到家用户版
+^https:\/\/order-app-api\.lbdj\.com\/lbdj\/apporder\/ad\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+# > 麦当劳
+^https?:\/\/api\.mcd\.cn\/bff\/portal\/home\/splash data-type=text data=" " status-code=200
+
+[Body Rewrite]
+# > 一汽大众
+http-response-jq ^https?:\/\/oneapp-api\.faw-vw\.com\/content\/booth\/getBoothList\/v1\?.*showPositionCode=VWAPP_(ICE|MEB)_(OPEN_SCREEN_ADS|CAR_ZHIHU_COLLEGE) '. = { returnStatus: "SUCCEED", hasMore: false, data: [] }'
+# > 哔哩哔哩
+http-response-jq ^https:\/\/app\.bilibili\.com\/x\/v2\/splash\/(list|show|event\/list2)\? '.data |= with_entries(if .key | IN("show", "event_list") then .value = [] else . end)'
+# > 小特 - 首选特斯拉中文社区
+http-response ^https?:\/\/lcen\.xiaote\.net\/api\/graphql screenSplashAd fmz200
+# > 快手
+http-response-jq ^https:\/\/(apissl|az2-api(-js|-idc)?)\.(gifshow|ksapisrv)\.com\/rest\/system\/startup\? 'delpaths([["reskinConfig"]])'
+# > 快递100
+http-response-jq ^https?:\/\/p\.kuaidi100\.com\/mobile\/mobileapi\.do$ 'delpaths([["adsplash"]])'
+
+[Script]
+# > 12306
+12306-splash = type=http-request, pattern=^https?:\/\/ad\.12306\.cn\/ad\/ser\/getAdList, script-path=https://raw.githubusercontent.com/kokoryh/Script/master/js/12306.js, requires-body=true, timeout=10
+# > 优酷
+优酷开屏广告 = type=http-response, pattern=^https?:\/\/un-acs\.youku\.com\/gw\/mtop\.youku\.play\.ups\.appinfo\.get, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cnftp.js, requires-body=true, timeout=10
+# > 朴朴超市
+朴朴超市 = type=http-response, pattern="^https:\/\/j1\.pupuapi\.com\/client\/a朴朴超市,", script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/PupuSplashAds.js, requires-body=true, timeout=10
+朴朴超市 = type=http-response, pattern=^https:\/\/j1\.pupuapi\.com\/client\/marketing\/advertisement\/v1, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/PupuSplashAds.js, requires-body=true, timeout=10
+朴朴超市 = type=http-response, pattern=^https:\/\/j1\.pupuapi\.com\/client\/order\/orders\/list\/v4, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/PupuSplashAds.js, requires-body=true, timeout=10
+朴朴超市 = type=http-response, pattern=^https:\/\/j1\.pupuapi\.com\/client\/order_settlement\/detail, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/PupuSplashAds.js, requires-body=true, timeout=10
+朴朴超市 = type=http-response, pattern=^https:\/\/j1\.pupuapi\.com\/client\/search\/hot_keywords\/v3, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/PupuSplashAds.js, requires-body=true, timeout=10
+朴朴超市 = type=http-response, pattern=^https:\/\/j1\.pupuapi\.com\/client\/search\/hub\/search_box\/products\/v6, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/PupuSplashAds.js, requires-body=true, timeout=10
+# > 爱奇艺
+爱奇艺开屏广告,播放广告 = type=http-response, pattern=^https?:\/\/(kjp|t7z)\.cupid\.iqiyi\.com\/mixer\?, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cnftp.js, requires-body=true, timeout=10
+# > 百度贴吧
+贴吧json = type=http-response, pattern=^http(s:\/\/tiebac|:\/\/c\.tieba)\.baidu\.com\/(c\/(s\/sync|f\/(ad\/getSplashAd|frs\/(page|threadlist|generalTabList)|pb\/(pic)?page|excellent\/personalized))$|tiebaads\/commonbatch\?), script-path=https://raw.githubusercontent.com/app2smile/rules/master/js/tieba-json.js, requires-body=true, timeout=10
+Discord-Local-Translate = type=http-response,pattern=^https://(discord|discordapp).com/api/v\d+/channels/\d+/messages,requires-body=1,max-size=524288,timeout=10,script-path=https://raw.githubusercontent.com/LOWERTOP/Shadowrocket-First/main/JS/discord_translate.js,argument={{{翻译条目数量}}}|{{{翻译目标语言}}}
+
+[MITM]
+hostname = %APPEND% dapis.mting.info, display.wting.info, 118.178.214.118, 4gimg.map.qq.com, a.sinopecsales.com, abcapi.lenovoimage.com, ad.12306.cn, ad.life.360.cn, ad.lofter.com, amap-aos-info-nogw.amap.com, api-miprint.hannto.com, api-one-wscn.awtmt.com, api.17kjs.com, api.bwton.com, api.cloud.189.cn, api.fengshows.com, api.flydigi.com, api.gotokeep.com, api.hengdianfilm.com, api.internetofcity.cn, api.mcd.cn, api.nj.nbtv.cn, api.psy-1.com, api.taptapdada.com, api.wmpvp.com, api.xiaoyuzhoufm.com, api.yikaobang.com.cn, api.zhihu.com, api2.yaduo.com, api5.youonbike.com, app-gw.csdn.net, app.bilibili.com, app.chinahxzq.com.cn, app.flymodem.com.cn, app.hbooker.com, app.meruki.cn, app.missevan.com, app.xinpianchang.com, app.zhuanzhuan.com, app02.vgtime.com, appactive.1234567.com.cn, appapi.caiyicloud.com, appapi.huazhu.com, appdmkj.5idream.net, bd-api.kuwo.cn, bp-api.bestv.com.cn, c.tieba.baidu.com, cache.bydauto.com.cn, cdke.youdao.com, client-api-v2.oray.com, client.qunar.com, cloud.189.cn, compus.xiaofubao.com, cstore-en-public-tx.seewo.com, cupid.iqiyi.com, d.sparke.cn, daoyu.sdo.com, delivery-api.imdada.cn, dudian-oss.oss-cn-shenzhen.aliyuncs.com, e.dangdang.com, ecloud.tppension.cntaiping.com, elemecdn.com, facade-api.black-unique.com, fuwu.nhsa.gov.cn, ga-album-cdnqn.52tt.com, gateway.benewtech.cn, gongdu.youshu.cc, gsp.gacmotor.com, guanyu.longfor.com, gugongmini.dpm.org.cn, helper.2bulu.com, homefront.qunar.com, imagepc.ctaiot.com, interface.music.163.com, interface3.music.163.com, interface9.music.163.com, ios-api.lucklyworld.com, ios.lantouzi.com, ipv4.music.163.com, j1.pupuapi.com, jad-api.jin10.com, kad.gotokeep.com, kjp.cupid.iqiyi.com, lens.leoao.com, m.ctrip.com, m.ibuscloud.com, m.pvp.xoyo.com, m.tuniu.com, m5.amap.com, ma-adx.ctrip.com, mada-travel.17u.cn, mage.if.qidian.com, magev6.if.qidian.com, maicai.api.ddxq.mobi, manager.aiqiangua.com, mangaapi.manhuaren.com, mapi.dianping.com, mapi.txcmapp.com, mime.baidu.com, mobile-consumer-sapp.chery.cn, mobileapi.xiamenair.com, oneapph5.dongfeng-nissan.com.cn, open.e.kuaishou.cn, open.qyer.com, open.taou.com, operationapi.fosunhanig.com, order-app-api.lbdj.com, p0.pipi.cn, pic.edaijia.cn, plough.babytree.com, portal-xunyou.qingcdn.com, qimg.cdnmama.com, qiye.gaoding.com, qt.qq.com, r.inews.qq.com, res.hongyibo.com.cn, richmanrules.ksedt.com, router-app-api.jdcloud.com, sdk.1rtb.net, se-api.djiits.com, sh-gateway.shihuo.cn, sso.ifanr.com, t7z.cupid.iqiyi.com, tbgapplet.carlsberg.asia, tcmobileapi.17usoft.com, thor.weidian.com, tiebac.baidu.com, un-acs.youku.com, us.l.qq.com, userpms-api.suh.cn, v3.wufazhuce.com, vapp.tmuyun.com, wanciwangdata.oss-cn-beijing.aliyuncs.com, wcprd.hilton.com.cn, www.ahzs10000.com, www.banyuetanapp.com, www.gcores.com, www.haixue.com, www.onstar.com.cn, www.ymm56.com, wx.17u.cn, xyst.yuanfudao.com, y.gtimg.cn, z.onewo.com, zone.guiderank-app.com, zua.zhidiantianxia.cn, discord.com, discordapp.com
