@@ -1,8 +1,16 @@
-#!name=Rocket 全合一（直连Pro v1.1 + 开屏v1.5 + Discord翻译）
-#!desc=2026-11-25 合并：只合能留的。顺序已焊死：开屏连接级拦截 → Discord → 全国直连表。未合入：blockHTTPDNS（拒国内HTTPDNS，与直连打架）、Apns（推送绕代理）、证书模块（含CA私钥，绝不进任何合并文件）、Talkatone（没装的App）、lingoDuo（多邻国解锁脚本）。导入后删掉旧的同名模块，只留这一个。
+#!name=Rocket 全合一 v3 · 极速版
+#!desc=v3 极速版（2026-12-02）：在 v2（开屏v1.5+直连Pro v1.1+Discord翻译）基础上新增——①视频防卡：视频站 UDP/QUIC 直接拒绝，逼 App 秒切 TCP（治“浏览快、视频全卡”）②自家规则库每日更新：广告 767 条 REJECT + 国内直连 800+ 条（lanerocket 仓库自动重建）③推送保活：APNs 域名与苹果 17.x 段钉死直连。导入后关掉旧全合一模块与 PushFix，只留这一个。
 #!category=rocket
 
 [Rule]
+# --- v3·推送保活（APNs 钉死直连） ---
+DOMAIN-SUFFIX,push.apple.com,DIRECT
+IP-CIDR,17.0.0.0/8,DIRECT,no-resolve
+# --- v3·视频防卡（视频站 UDP/QUIC 秒拒，强制回落 TCP） ---
+AND,((PROTOCOL,UDP),(DEST-PORT,443),(DOMAIN-SUFFIX,twimg.com)),REJECT
+AND,((PROTOCOL,UDP),(DEST-PORT,443),(DOMAIN-SUFFIX,googlevideo.com)),REJECT
+AND,((PROTOCOL,UDP),(DEST-PORT,443),(DOMAIN-SUFFIX,tiktokv.com)),REJECT
+AND,((PROTOCOL,UDP),(DEST-PORT,443),(DOMAIN-SUFFIX,fbcdn.net)),REJECT
 # --- 开屏连接级拦截（优先级最高） ---
 DOMAIN-KEYWORD,pangolin-sdk-toutiao,REJECT
 DOMAIN-KEYWORD,pglstatp-toutiao,REJECT
@@ -28,6 +36,9 @@ DOMAIN-KEYWORD,splashimgbssdl.yun.kugou.com,REJECT
 AND,((PROTOCOL,UDP),(DEST-PORT,443),(DOMAIN-SUFFIX,discord.com)),REJECT
 AND,((PROTOCOL,UDP),(DEST-PORT,443),(DOMAIN-SUFFIX,discordapp.com)),REJECT
 # --- 全国App直连表 ---
+# --- v3·自家规则库（每日自动更新，模块本地表作兜底） ---
+RULE-SET,https://lanerocket.github.io/sr-config/lists/adblock.list,REJECT
+RULE-SET,https://lanerocket.github.io/sr-config/lists/cn-direct.list,DIRECT
 DOMAIN-SUFFIX,qq.com,DIRECT
 DOMAIN-SUFFIX,weixin.qq.com,DIRECT
 DOMAIN-SUFFIX,wx.qq.com,DIRECT
