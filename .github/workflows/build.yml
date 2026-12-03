@@ -1,9 +1,7 @@
 name: build-rules
 on:
   schedule:
-    - cron: '13 0 * * *'
-    - cron: '43 0 * * *'
-
+    - cron: '0 0 * * *'
   workflow_dispatch:
 permissions:
   contents: write
@@ -11,7 +9,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v4
       - name: Build lists
         run: |
           python3 - << 'PYEOF'
@@ -51,8 +49,34 @@ jobs:
           seed = pathlib.Path("static/cn-extra.list").read_text() if pathlib.Path("static/cn-extra.list").exists() else ""
           n1 = write("cn-direct.list", "cn-direct", collect(CN, seed))
           n2 = write("adblock.list", "adblock", collect(AD))
-          pathlib.Path("lists/manifest.txt").write_text("cn-direct: " + str(n1) + "\nadblock: " + str(n2) + "\n")
-          print("cn-direct", n1, "| adblock", n2)
+          import re as _re
+          def collect_johnshall():
+              try: text = fetch('https://raw.githubusercontent.com/Johnshall/Shadowrocket-ADBlock-Rules-Forever/master/sr_adb.conf')
+              except Exception as e:
+                  print("fetch fail johnshall", e); return []
+              out = set()
+              for l in text.splitlines():
+                  m = _re.match(r'^(DOMAIN|DOMAIN-SUFFIX|DOMAIN-KEYWORD),(.+),Reject$', l.strip())
+                  if m: out.add(m.group(1) + "," + m.group(2))
+              suffixes = {x.split(",",1)[1] for x in out if x.startswith("DOMAIN-SUFFIX,")}
+              def cov(x):
+                  if x.startswith(("DOMAIN-SUFFIX,", "DOMAIN,")):
+                      d = x.split(",",1)[1]
+                      parts = d.split(".")
+                      return any(".".join(parts[i:]) in suffixes and ".".join(parts[i:]) != d for i in range(1, len(parts)))
+                  return False
+              return sorted(x for x in out if not cov(x))
+          pro = collect_johnshall()
+          n3 = write("adblock-pro.list", "adblock-pro", pro)
+          pay = []
+          for x in pro:
+              t, _, v = x.partition(",")
+              if t == "DOMAIN-SUFFIX": pay.append("  - '+." + v + "'")
+              elif t == "DOMAIN": pay.append("  - '" + v + "'")
+          date2 = datetime.datetime.utcnow().strftime("%Y-%m-%d")
+          (pathlib.Path("lists") / "mihomo-adblock.yaml").write_text("# LaneRocket adblock-pro for Mihomo (Clash) | entries: " + str(len(pay)) + " | updated: " + date2 + " (UTC)\npayload:\n" + "\n".join(pay) + "\n")
+          pathlib.Path("lists/manifest.txt").write_text("cn-direct: " + str(n1) + "\nadblock: " + str(n2) + "\nadblock-pro: " + str(n3) + "\n")
+          print("cn-direct", n1, "| adblock", n2, "| adblock-pro", n3)
           PYEOF
       - name: Commit if changed
         run: |
