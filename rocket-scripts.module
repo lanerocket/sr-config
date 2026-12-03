@@ -1,0 +1,21 @@
+#!name=Rocket 脚本版 · 轻解密
+#!desc=拆分自全合一 v4（2026-12-03）：只留还活着的脚本——12306开屏、Discord翻译、B站开屏、懒人听书广告位。解密域名仅 6 个。优酷/爱奇艺因证书绑定已移除。
+#!category=rocket
+
+[Script]
+12306-splash = type=http-request, pattern=^https?:\/\/ad\.12306\.cn\/ad\/ser\/getAdList, script-path=https://lanerocket.github.io/sr-config/scripts/12306.js, requires-body=true, timeout=10
+Discord-Local-Translate = type=http-response,pattern=^https://(discord|discordapp).com/api/v\d+/channels/\d+/messages,requires-body=1,max-size=524288,timeout=10,script-path=https://lanerocket.github.io/sr-config/scripts/discord_translate.js,argument={{{翻译条目数量}}}|{{{翻译目标语言}}}
+
+[Body Rewrite]
+http-response-jq ^https:\/\/app\.bilibili\.com\/x\/v2\/splash\/(list|show|event\/list2)\? '.data |= with_entries(if .key | IN("show", "event_list") then .value = [] else . end)'
+
+[URL Rewrite]
+^https?:\/\/.*\/yyting\/advertclient\/ClientAdvertList.action - reject
+
+[Map Local]
+^https?:\/\/118\.178\.214\.118\/yyting\/advertclient\/ClientAdvertList\.action data-type=tiny-gif status-code=200
+^https?:\/\/dapis\.mting\.info\/yyting\/advertclient\/ClientAdvertList\.action data-type=tiny-gif status-code=200
+^https?:\/\/display\.wting\.info\/.*.jpeg data-type=text data=" " status-code=200
+
+[MITM]
+hostname = %APPEND% dapis.mting.info,display.wting.info,ad.12306.cn,app.bilibili.com,discord.com,discordapp.com
